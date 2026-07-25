@@ -1,17 +1,15 @@
 package com.knowledgeplatform.auth.controller;
 
+import com.knowledgeplatform.auth.dto.LoginRequest;
+import com.knowledgeplatform.auth.dto.LoginResponse;
 import com.knowledgeplatform.auth.dto.RegisterRequest;
+import com.knowledgeplatform.auth.dto.RegisterResponse;
 import com.knowledgeplatform.auth.service.AuthService;
+import com.knowledgeplatform.auth.service.AuthServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.repository.query.Param;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -21,12 +19,15 @@ public class AuthController {
     private AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody RegisterRequest request){
-        authService.register(request);
+    public RegisterResponse register(@RequestBody RegisterRequest request){
+        RegisterResponse response = authService.register(request);
+        return response;
+    }
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body("User registered successfully");
+    @PostMapping("/login")
+    public LoginResponse login(@RequestBody LoginRequest loginRequest){
+        LoginResponse response = authService.login(loginRequest);
+        return response;
     }
 
 
